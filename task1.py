@@ -40,4 +40,22 @@ class Computer(Equipment):
         return True
         
     def show_details(self):#must match the method in parent class
-        print(self.get_name(), self.get_ID(), self.get_availability_status(), self.get_storage())#overriding the parent's method due to the get_storage()      
+        print(self.get_name(), self.get_ID(), self.get_availability_status(), self.get_storage())#overriding the parent's method due to the get_storage() 
+
+        class Electronic(Equipment):
+    def __init__(self, name, ID, availability_status, volts):
+        super().__init__(name, ID, availability_status)
+        self.__volts = volts 
+        
+    def get_voltage(self):
+        return self.__volts
+        
+    def set_voltage(self, value):
+        if value <= 0:
+            return False
+        self.__volts = value
+        return True
+        
+    def show_details(self):
+        print(self.get_name(), self.get_ID(), self.get_availability_status(), self.get_volts())
+             
