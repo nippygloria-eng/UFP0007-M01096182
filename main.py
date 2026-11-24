@@ -40,8 +40,8 @@ class Computer(Equipment):
         return True
         
     def show_details(self):#must match the method in parent class
-        print(self.get_name(), self.get_ID(), self.get_availability_status(), self.get_storage())#overriding the parent's method due to the get_storage() 
-
+        print(self.get_name(), self.get_ID(), self.get_availability_status(), str(self.get_storage()) + "GB")#overriding the parent's method due to the method get_storage() 
+        #specified the measurement unit 'GB'
         class Electronic(Equipment):
     def __init__(self, name, ID, availability_status, volts):
         super().__init__(name, ID, availability_status)
@@ -57,7 +57,7 @@ class Computer(Equipment):
         return True
         
     def show_details(self):
-        print(self.get_name(), self.get_ID(), self.get_availability_status(), self.get_volts())
+        print(self.get_name(), self.get_ID(), self.get_availability_status(), str(self.get_volts()) + "V")#specified the measurement unit 'V'
 
 #creates the equipment objects and shows all of them
 equipment_list = []
