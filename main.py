@@ -1,4 +1,5 @@
 #This file displays classes and the menu
+from loan_functions import view_loans
 
 class Equipment:#parent class
     def __init__(self, name, ID, availability_status):#__init___ automatically runs when an object is created. It sets up the objects starting informtion  
@@ -36,7 +37,7 @@ class Computer(Equipment):
         return self.__brand
         
     def set_brand(self, value):
-        if value <= 0:#rejects value less than or equal to 0
+        if value.strip() == "":#rejects an empty string
             return False
         self.__storage = value
         return True
@@ -62,7 +63,21 @@ class Electronic(Equipment):
     def show_details(self):
         print("Name: ", self.get_name()," ", "ID: ", self.get_ID(), " ", "Status: ", " ", self.get_availability_status(), " ", "Volts: ", str(self.get_volts()) + " V")#specified the measurement unit 'V'
 
-equipment_list = []#empty list. User will type the item they want and either of the objects will come and plant themselves within the list
+class Loan:
+    def __init__(self, borrower_name, equipment_ID):
+        self.__borrower_name = borrower_name
+        self.__equipment_ID = equipment_ID
+        
+    def get_borrower_name(self):
+        return self.__borrower_name
+        
+    def get_equipment_ID(self):
+        return self.__equipment_ID
+        
+    def show_loan_details(self):
+        print(self.get_borrower_name(), self.get_equipment_ID())  
+
+equipment_list = []#empty list. User will type the item they want and either of the objects will temporarily fill the space
 loan_list = [] #store each loan record
 
 laptop101 = Computer("Laptop", 3010, "Available", "HP")#creates a Computer object
@@ -82,22 +97,4 @@ equipment_list.append(arduino_kit102)
 
 arduino_kit103 = Electronic("Arduino kit", 1000, "Available", 1.8)
 equipment_list.append(arduino_kit103)
-
- class Loan:
-    def __init__(self, borrower_name, equipment_ID):
-        self.__borrower_name = borrower_name
-        self.__equipment_ID = equipment_ID
-        
-    def get_borrower_name(self):
-        return self.__borrower_name
-        
-    def get_equipment_ID(self):
-        return self.__equipment_ID
-        
-    def show_loan_details(self):
-        print(self.get_borrower_name(), self.get_equipment_ID())
-        
-borrower_name = (input("Enter name: "))
-equipment_ID = item.get_ID()
-loan01 = Loan(borrower_name, equipment_ID)
-loan_list.append(loan01)            
+                
