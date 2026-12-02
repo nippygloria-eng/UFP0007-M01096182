@@ -48,4 +48,40 @@ def borrow_equipment(equipment_list, loan_list):
 
 borrow_equipment(equipment_list, loan_list)
 
+def return_equipment(equipment_list, loan_list):
+    search_ID = int(input("Enter equipment ID: "))
+    
+    found = False
+    
+    for item in equipment_list:
+        if item.get_ID() == search_ID:
+            
+            found = True
+            
+            if item.get_availability_status() == "Borrowed":
+                
+                loan_found = False #These were implemented so the success message would appear once the matching loan record was found and removed. Without it, only the equipment status would've changed. 
+                
+                for loan in loan_list:
+                    if loan.get_equipment_ID() == search_ID:
+                        loan_found = True
+                        loan_list.remove(loan)#loan is the variable representing the exixsting loan record that's being examined in the for loop
+                        break
+            
+                if loan_found is True:
+                    item.set_availability_status("Available")
+                    print("The equipment has been returned successfully")
+                    break
+                
+                else:
+                    print("No matching loan record found")
+                    
+            else:
+                print("This equipment is already available")
+                
+    if found == False:
+        print("Equipment not found.")
+        
+return_equipment(equipment_list, loan_list)
+
              
